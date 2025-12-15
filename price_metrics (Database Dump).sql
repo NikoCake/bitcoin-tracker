@@ -1,0 +1,80 @@
+-- phpMyAdmin SQL Dump
+-- version 5.2.1
+-- https://www.phpmyadmin.net/
+--
+-- Host: 127.0.0.1
+-- Generation Time: Dec 15, 2025 at 05:38 AM
+-- Server version: 10.4.32-MariaDB
+-- PHP Version: 8.2.12
+
+SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
+START TRANSACTION;
+SET time_zone = "+00:00";
+
+
+/*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
+/*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
+/*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
+/*!40101 SET NAMES utf8mb4 */;
+
+--
+-- Database: `bitcoin_tracker`
+--
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `price_metrics`
+--
+
+CREATE TABLE `price_metrics` (
+  `id` int(11) NOT NULL,
+  `date` date DEFAULT NULL,
+  `hour` int(11) DEFAULT NULL,
+  `avg_price` decimal(20,8) DEFAULT NULL,
+  `min_price` decimal(20,8) DEFAULT NULL,
+  `max_price` decimal(20,8) DEFAULT NULL,
+  `volume` decimal(20,8) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `price_metrics`
+--
+
+INSERT INTO `price_metrics` (`id`, `date`, `hour`, `avg_price`, `min_price`, `max_price`, `volume`) VALUES
+(1, '2024-12-15', 14, 90123.45678901, 89876.54000000, 90345.67000000, 108765.43210987),
+(2, '2024-12-15', 13, 89654.32109876, 89234.56000000, 90123.45000000, 95678.90123456),
+(3, '2024-12-15', 12, 89456.78901234, 88890.12000000, 89876.54000000, 88765.43210987),
+(4, '2024-12-14', 22, 89123.45678901, 88654.32000000, 89567.89000000, 75432.10987654),
+(5, '2024-12-14', 15, 88901.23456789, 88234.56000000, 89567.89000000, 82345.67890123),
+(6, '2024-12-14', 14, 88765.43210987, 87890.12000000, 89234.56000000, 79876.54321098),
+(7, '2024-12-13', 11, 88456.78901234, 87890.12000000, 89654.32000000, 90123.45678901),
+(8, '2024-12-12', 9, 89654.32109876, 88456.78000000, 90456.78000000, 112345.67890123),
+(9, '2024-12-11', 16, 88345.67890123, 86543.21000000, 90456.78000000, 98765.43210987),
+(10, '2024-12-10', 14, 87123.45678901, 86123.45000000, 88234.56000000, 87654.32109876),
+(11, '2024-12-10', 10, 86654.32109876, 86123.45000000, 87123.45000000, 76543.21098765);
+
+--
+-- Indexes for dumped tables
+--
+
+--
+-- Indexes for table `price_metrics`
+--
+ALTER TABLE `price_metrics`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- AUTO_INCREMENT for dumped tables
+--
+
+--
+-- AUTO_INCREMENT for table `price_metrics`
+--
+ALTER TABLE `price_metrics`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=12;
+COMMIT;
+
+/*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
+/*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
+/*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
